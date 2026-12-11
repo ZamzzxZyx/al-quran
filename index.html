@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Al-Qur'an</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04110b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04110b;--g1:#0f5132;--g2:#1fbf75;--g3:#b6f2cf;--tx:#effaf3;--mut:#9fc4b0;--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.16);--hl:rgba(255,255,255,.28);--sh:rgba(0,0,0,.45)}
+:root[data-t=light]{--bg:#f3fbf6;--g1:#bfeed4;--g2:#2fbf7a;--g3:#0f5132;--tx:#0b2518;--mut:#3f6b55;--glass:rgba(255,255,255,.55);--bd:rgba(255,255,255,.9);--hl:#fff;--sh:rgba(15,81,50,.18)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:env(safe-area-inset-top) 0 110px;overflow-x:hidden;transition:background .6s,color .6s}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:fl 18s ease-in-out infinite}
+.b1{width:46vmax;height:46vmax;background:var(--g1);top:-12vmax;left:-10vmax}
+.b2{width:38vmax;height:38vmax;background:var(--g2);opacity:.28;bottom:-10vmax;right:-8vmax;animation-delay:-6s}
+.b3{width:26vmax;height:26vmax;background:var(--g3);opacity:.18;top:38%;left:46%;animation-delay:-11s}
+@keyframes fl{50%{transform:translate(6vmax,4vmax) scale(1.15)}}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--bd);border-radius:26px;box-shadow:0 12px 40px var(--sh),inset 0 1px 0 var(--hl),inset 0 -1px 0 rgba(255,255,255,.04);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);animation:sh 9s ease-in-out infinite;pointer-events:none}
+@keyframes sh{55%,100%{transform:translateX(120%)}}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--g2),var(--g1));display:grid;place-items:center;font:700 24px Amiri,serif;font-style:normal;color:#fff;box-shadow:0 6px 20px rgba(31,191,117,.45);animation:pu 3.5s infinite}
+@keyframes pu{50%{transform:scale(1.07) rotate(-4deg)}}
+h1{font-size:21px;font-weight:700;letter-spacing:.2px}
+.sub{font-size:12px;color:var(--mut)}
+.ib{width:42px;height:42px;border-radius:14px;border:1px solid var(--bd);background:var(--glass);backdrop-filter:blur(16px);color:var(--tx);font-size:18px;cursor:pointer;transition:transform .3s}
+.ib:hover{transform:rotate(25deg) scale(1.1)}
+section{display:none}section.on{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.98)}}
+.hero{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:rgba(127,127,127,.2)}.ring .pg{stroke:var(--g2);transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 8px var(--g2))}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:23px;font-variant-numeric:tabular-nums}
+.ring b small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.nx{font-size:13px;color:var(--mut)}.nn{font-size:30px;font-weight:700;margin:2px 0 6px;background:linear-gradient(90deg,var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dt{font-size:13px;line-height:1.6}
+.loc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+select,input[type=search]{flex:1;min-width:130px;padding:11px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--glass);backdrop-filter:blur(14px);color:var(--tx);font:inherit;font-size:13px;outline:none;transition:border .3s,box-shadow .3s}
+select:focus,input:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(31,191,117,.25)}
+option{background:#0b2518;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:14px 0}
+.pr{padding:14px 10px;text-align:center;border-radius:20px;animation:in .6s both}
+.pr span{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}.pr b{font-size:20px;font-variant-numeric:tabular-nums}
+.pr.act{background:linear-gradient(160deg,rgba(31,191,117,.5),rgba(15,81,50,.4));animation:in .6s both,gl 2.4s infinite}
+.pr.act span{color:var(--tx)}
+@keyframes gl{50%{box-shadow:0 0 28px rgba(31,191,117,.7),inset 0 1px 0 var(--hl)}}
+.card{padding:20px;margin:14px 0}
+.card h3{font-size:12px;font-weight:600;color:var(--g2);margin-bottom:8px}
+.mot{font-size:16px;line-height:1.75}.slg{font-size:19px;font-weight:600;line-height:1.5;transition:opacity .6s,transform .6s}
+.slg.out{opacity:0;transform:translateY(8px)}
+.ar{font-family:Amiri,'Traditional Arabic',serif;direction:rtl;text-align:right;line-height:2.2}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}.tbl th,.tbl td{padding:10px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--bd)}
+.tbl th{color:var(--g2);font-weight:600}.tbl tr.td td{background:rgba(31,191,117,.22);font-weight:700}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sr{padding:14px;cursor:pointer;display:flex;gap:10px;align-items:center;border-radius:20px;transition:transform .3s,border .3s}
+.sr:hover{transform:translateY(-4px) scale(1.03);border-color:var(--g2)}
+.sn{width:34px;height:34px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--g2),var(--g1));display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.sr b{font-size:13px;display:block}.sr small{font-size:11px;color:var(--mut)}
+#rd{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg);padding:env(safe-area-inset-top) 0 40px;display:none}
+#rd.on{display:block;animation:in .5s}
+.bk{position:sticky;top:8px;z-index:3;display:flex;gap:8px;align-items:center;padding:10px;margin-bottom:12px}
+.bk select{flex:1}.bk audio{width:100%;height:36px}
+.ay{padding:18px;margin:12px 0;animation:in .6s both}
+.ay .ar{font-size:30px}.ay p{font-size:13.5px;line-height:1.7;margin-top:10px}.lt{color:var(--g2);font-style:italic}
+.ay .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ay .no{font-size:12px;background:var(--g1);color:#fff;padding:3px 10px;border-radius:99px}
+.btn{border:1px solid var(--bd);background:var(--glass);color:var(--tx);border-radius:12px;padding:7px 13px;font:inherit;font-size:12px;cursor:pointer;transition:.3s}.btn:hover,.btn.pl{background:var(--g2);color:#04110b}
+details{margin-top:10px;font-size:13px;line-height:1.7;color:var(--mut)}summary{cursor:pointer;color:var(--g2)}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;padding:6px;border-radius:30px;width:min(420px,92vw)}
+nav .ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:24px;background:linear-gradient(135deg,var(--g2),var(--g1));box-shadow:0 6px 22px rgba(31,191,117,.55);transition:transform .55s cubic-bezier(.3,1.4,.5,1),width .55s}
+nav button{position:relative;flex:1;border:0;background:none;color:var(--mut);font:600 11px Sora,sans-serif;padding:9px 4px;cursor:pointer;display:grid;gap:3px;justify-items:center;transition:color .3s}
+nav button svg{width:22px;height:22px;transition:transform .4s}
+nav button.on{color:#fff}nav button.on svg{transform:translateY(-2px) scale(1.12)}
+svg.i,nav svg,.ib svg,.btn svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib{display:grid;place-items:center;padding:0;flex:none}.ib svg{width:20px;height:20px}.ib:disabled{opacity:.3;cursor:default}
+.btn{display:inline-flex;align-items:center;gap:6px}.btn svg{width:14px;height:14px}.btn svg.f{fill:currentColor;stroke:none}
+.sw{overflow:hidden;padding:6px;margin:-6px}
+.sg.fr{animation:sr .55s cubic-bezier(.2,.8,.2,1)}.sg.fl2{animation:sl .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes sr{from{opacity:0;transform:translateX(80px)}}@keyframes sl{from{opacity:0;transform:translateX(-80px)}}
+.pb{display:flex;align-items:center;gap:10px;margin-top:16px}.pb .ib:hover{transform:scale(1.1)}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}.dots i{width:8px;height:8px;border-radius:9px;background:rgba(127,127,127,.4);cursor:pointer;transition:.45s}.dots i.on{width:26px;background:var(--g2);box-shadow:0 0 10px var(--g2)}
+.err{padding:18px;text-align:center;color:var(--mut);font-size:13px}.ld{padding:30px;text-align:center;color:var(--mut)}
+.ld::after{content:"";display:block;width:30px;height:30px;margin:12px auto 0;border:3px solid var(--bd);border-top-color:var(--g2);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:560px){.hero{grid-template-columns:1fr;text-align:center;justify-items:center}.ay .ar{font-size:26px}nav button{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- rapikan tampilan ---- */
+.wrap{padding:22px 18px}
+header{margin-bottom:22px}
+h1{font-size:22px;line-height:1.2}
+section.on{display:flex;flex-direction:column;gap:16px}
+section .loc,section .grid,section .card{margin:0}
+.loc{gap:10px}.loc select,.loc input{flex:1 1 0;min-width:0;height:46px;padding:0 16px;border-radius:16px}
+.hero{padding:26px 28px;gap:28px}
+.dt{color:var(--mut);line-height:1.8}.dt br+*{margin-top:2px}
+.nn{font-size:32px;line-height:1.2}
+.grid{grid-template-columns:repeat(4,1fr);gap:12px}
+.pr{padding:16px 8px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:84px}
+.pr span{margin:0;font-weight:600}.pr b{font-size:21px;letter-spacing:.3px}
+.card{padding:22px 24px}
+.card h3{font-size:13px;letter-spacing:.3px;margin-bottom:10px}
+.mot{font-size:15.5px;line-height:1.85}.slg{font-size:18px}
+.sg{grid-template-columns:repeat(2,1fr);gap:12px}
+.sr{padding:14px 16px;min-height:68px}.sr>div:last-child{min-width:0}.sr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;margin-bottom:2px}
+.sn{width:38px;height:38px;border-radius:13px}
+.pb{margin-top:4px;padding:10px 12px;border-radius:20px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(18px)}
+.tbl th,.tbl td{padding:11px 10px}.tbl th{position:sticky;top:0}
+#rd .wrap{max-width:760px}
+.bk{margin-bottom:0;padding:8px 10px;min-height:54px;border-radius:20px}
+.bk+.bk{margin-top:10px}
+#rd .wrap>.glass{margin-bottom:14px}#rd .wrap>.bk{margin-bottom:10px}
+#rh{padding:26px 20px}
+#ra{display:flex;flex-direction:column;gap:14px}.ay{margin:0;padding:20px 22px}
+.ay .ar{font-size:32px;line-height:2.3}.ay p{margin-top:12px}
+.ay .row{margin-bottom:10px}
+nav{padding:7px}nav button{padding:10px 4px}
+body{padding-bottom:120px}
+@media(max-width:560px){
+ .wrap{padding:16px 14px}
+ .hero{padding:22px 18px;text-align:center}
+ .loc{flex-direction:column}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .card{padding:18px}
+ .sg{gap:10px}.sr{padding:12px}
+ .ay{padding:16px}.ay .ar{font-size:27px}
+}
+@media(max-width:340px){.sg{grid-template-columns:1fr}}
+
+/* ---- perbaikan navbar & input ---- */
+nav.glass{position:fixed;left:50%;right:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100vw - 28px));border-radius:32px;padding:6px;z-index:40;box-shadow:0 18px 50px var(--sh),0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 var(--hl)}
+nav button{padding:10px 2px 9px;border-radius:26px;-webkit-user-select:none;user-select:none}
+nav .ind{top:6px;bottom:6px;border-radius:26px}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+@media(max-width:560px){.loc select,.loc input{flex:none;width:100%;height:48px}}
+
+/* ---- beranda: tambahan ---- */
+.hero{position:relative;padding-bottom:84px;grid-template-columns:auto 1fr}
+.hero>*:not(.stars):not(.sky){position:relative;z-index:1}
+.hl{grid-column:1/-1;display:flex;flex-direction:column;gap:2px}.hl b{font-size:17px;font-weight:600}.hl small{font-size:12.5px;color:var(--mut)}
+.stars{position:absolute;inset:0;pointer-events:none}.stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+:root[data-t=light] .stars i{background:var(--g2)}
+@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+:root[data-t=light] .hero::after{filter:invert(1)}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:66px;fill:var(--g2);opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.cr{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.cr::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;flex:none;padding:10px 15px;border-radius:99px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:500 12.5px Sora,sans-serif;color:var(--tx);cursor:pointer;white-space:nowrap;transition:transform .3s,border .3s}
+.chip:hover{transform:translateY(-2px);border-color:var(--g2)}
+span.chip{cursor:default}.chip i{width:7px;height:7px;border-radius:50%;background:var(--g2);box-shadow:0 0 8px var(--g2);animation:pu 2.5s infinite}
+.dpt{position:relative;height:8px;border-radius:9px;background:rgba(127,127,127,.25);margin:14px 4px 14px}
+.dpf{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width 1s linear}
+.dpt em{position:absolute;top:-5px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--g2);display:grid;place-items:center;font:700 9px Sora,sans-serif;font-style:normal;color:var(--tx);transition:.5s}
+.dpt em.pass{background:var(--g2);color:#04110b}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.w2{grid-column:1/-1}
+.wg .card{padding:16px 18px}
+.w{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.w .sub{line-height:1.5}
+.clk{width:100%;max-width:130px;align-self:center}.fc{fill:rgba(127,127,127,.12);stroke:var(--bd);stroke-width:1.5}
+.tkk line{stroke:var(--mut);stroke-width:1.4;stroke-linecap:round}
+.h1,.h2,.h3{stroke-linecap:round}.h1{stroke:var(--tx);stroke-width:3}.h2{stroke:var(--tx);stroke-width:2.2}.h3{stroke:var(--g2);stroke-width:1.2}.cc{fill:var(--g2)}
+.dg{align-self:center;font-size:17px;font-variant-numeric:tabular-nums}
+.cl{font:600 8px Sora,sans-serif;fill:var(--mut);text-anchor:middle}.nd{fill:var(--g2)}.nd2{fill:rgba(127,127,127,.5)}
+.big{font-size:42px;line-height:1;font-weight:700;background:linear-gradient(135deg,var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dtl{display:flex;align-items:center;justify-content:space-between;width:100%}
+#dw{font-size:13px;font-weight:600}
+#rm{display:flex;flex-direction:column;gap:4px;align-items:flex-start}#rm span{font-size:12.5px;color:var(--mut);line-height:1.5}
+.sa{width:100%;overflow:visible}.ar0{fill:none;stroke:var(--g2);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round;opacity:.7}.hz{stroke:var(--bd);stroke-width:1.5}
+#sun{fill:#f6d365;filter:drop-shadow(0 0 10px rgba(246,211,101,.9));transition:opacity 1s}
+.sunrow{display:flex;justify-content:space-between;width:100%;font-size:13px}.sunrow b{font-variant-numeric:tabular-nums}
+.ckr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ckb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;border-radius:16px;border:1px solid var(--bd);background:var(--glass);color:var(--mut);font:600 11px Sora,sans-serif;cursor:pointer;transition:.4s}
+.ckb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:.4s}
+.ckb.on{background:linear-gradient(160deg,var(--g2),var(--g1));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(31,191,117,.4);transform:translateY(-2px)}.ckb.on svg{opacity:1;transform:scale(1.15)}
+.ckf{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--mut)}.ckf span:last-child{color:var(--g2);font-weight:600}
+.tsb{display:flex;gap:18px;align-items:center}.tsi{flex:1;display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}.tsi select{width:100%;flex:none}
+.tbtn{position:relative;width:130px;height:130px;flex:none;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(255,255,255,.03));color:var(--tx);cursor:pointer;transition:transform .15s}.tbtn:active{transform:scale(.93)}
+.tbtn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.tbtn circle{fill:none;stroke-width:6;stroke-linecap:round}
+.tbtn .tr{stroke:rgba(127,127,127,.25)}.tbtn .tp{stroke:var(--g2);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .25s;filter:drop-shadow(0 0 6px var(--g2))}
+.tbtn b{position:relative;font-size:34px;font-variant-numeric:tabular-nums}.bp{animation:bp .25s}@keyframes bp{50%{transform:scale(1.25)}}
+.ah{display:flex;align-items:center;gap:18px}.ah .ar{font-size:44px;line-height:1.3;color:var(--g2);text-shadow:0 0 24px rgba(31,191,117,.5)}.ah b{font-size:17px}
+#ay .ar{font-size:27px}#ay p,#dy p,#hd p{font-size:13.5px;line-height:1.75;margin-top:8px}#hd p:first-child{font-size:15px;margin:0}
+textarea{width:100%;resize:vertical;padding:14px 16px;border-radius:16px;border:1px solid var(--bd);background:var(--glass);color:var(--tx);font:inherit;font-size:13.5px;line-height:1.7;outline:none;transition:.3s}textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(31,191,117,.25)}
+@media(max-width:560px){.hero{grid-template-columns:1fr;padding-bottom:78px}.hl{align-items:center}.tsb{flex-direction:column}.tsi{align-items:center;text-align:center;width:100%}.ah{flex-direction:column;text-align:center;gap:6px}.wg{gap:12px}.ckb{font-size:10px}}
+
+/* ---- tab Qur'an: satu baris + gambar ---- */
+.sg{grid-template-columns:1fr;gap:12px}
+.sr{padding:12px 18px 12px 12px;gap:14px;min-height:90px}
+.th{position:relative;width:66px;height:66px;flex:none;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.sr:hover .th{transform:scale(1.08) rotate(-3deg)}.th svg{display:block;width:100%;height:100%}
+.nb{position:absolute;right:4px;bottom:4px;min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;font:700 10px Sora,sans-serif;display:grid;place-items:center}
+.sm{flex:1;min-width:0}.sm b{font-size:15.5px}.sm small{display:block;margin-top:3px}
+.sa2{font-size:26px;line-height:1.4;color:var(--g2);flex:none;white-space:nowrap;text-shadow:0 0 18px rgba(31,191,117,.35)}
+.banner{position:relative;color:#fff;text-align:center;overflow:hidden;border-radius:28px}
+#rd .wrap>.banner{padding:0;margin-bottom:14px}
+.bn-art{position:absolute;inset:0;overflow:hidden}.bn-art svg{width:100%;height:100%;display:block;animation:kb 22s ease-in-out infinite alternate}
+.bn-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.6))}
+@keyframes kb{to{transform:scale(1.15)}}
+.banner .stars{z-index:0}
+.bn-fg{position:relative;z-index:1;padding:38px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bn-ar{font-size:56px;line-height:1.5;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.bn-fg h2{font-size:22px;font-weight:700}.bn-fg .s2{font-size:13px;opacity:.88}
+.bn-ch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.banner .chip{cursor:default;color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);padding:8px 14px}.banner .chip:hover{transform:none}
+.bn-more{position:relative;z-index:1;padding:0 22px 22px}
+.bn-more .ar{text-align:center;font-size:30px;line-height:2;margin-top:6px}
+.banner details{color:rgba(255,255,255,.9);margin-top:6px;text-align:left}.banner summary{color:#fff;text-align:center}
+.ay .no{position:relative;isolation:isolate;width:40px;height:40px;padding:0;border-radius:0;background:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.ay .no::before,.ay .no::after{content:"";position:absolute;inset:8px;border-radius:4px;background:linear-gradient(135deg,var(--g2),var(--g1));z-index:-1}.ay .no::after{transform:rotate(45deg)}
+.ay{border-left:3px solid var(--g2)}
+#rn{justify-content:space-between}#rn .btn{max-width:42%}#rn i{width:1px}
+@media(max-width:560px){.bn-ar{font-size:46px}.sr{padding:10px 14px 10px 10px;gap:12px}.th{width:60px;height:60px;border-radius:18px}.sa2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+<header>
+ <div class="logo"><i>ق</i><div><h1>Al-Qur'an</h1><div class="sub" id="hj">…</div></div></div>
+ <button class="ib" id="th" title="Ganti tema"></button>
+</header>
+
+<section id="s-home" class="on">
+ <div class="glass hero">
+  <div class="stars" id="stars"></div>
+  <div class="hl" id="gr"></div>
+  <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="66"/><circle class="pg" id="pg" cx="75" cy="75" r="66" stroke-dasharray="415" stroke-dashoffset="415"/></svg><b><span id="cd">--:--:--</span><small>menuju</small></b></div>
+  <div><div class="nx">Sholat berikutnya</div><div class="nn" id="nn">…</div><div class="dt" id="dt"></div></div>
+  <svg class="sky" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax meet"><path d="M0 80V68H18V28L24 14L30 28V68H48V58A18 18 0 0 1 84 58V64H100V52A50 46 0 0 1 200 52V64H216V58A18 18 0 0 1 252 58V68H270V28L276 14L282 28V68H400V80Z"/></svg>
+ </div>
+ <div class="cr" id="ch"></div>
+ <div class="loc"><select id="pv"></select><select id="kb"></select></div>
+ <div class="grid" id="pt"><div class="ld">Memuat jadwal…</div></div>
+ <div class="glass card"><h3>Perjalanan hari ini</h3><div class="dpt"><div class="dpf" id="dpf"></div><div id="dpm"></div></div></div>
+ <div class="wg">
+  <div class="glass card w"><h3>Waktu sekarang</h3><svg viewBox="0 0 100 100" class="clk"><circle cx="50" cy="50" r="46" class="fc"/><g id="tk" class="tkk"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" class="h1"/><line id="mm" x1="50" y1="50" x2="50" y2="17" class="h2"/><line id="ss" x1="50" y1="56" x2="50" y2="14" class="h3"/><circle cx="50" cy="50" r="3" class="cc"/></svg><b class="dg" id="dg">--:--:--</b></div>
+  <div class="glass card w"><h3>Tanggal &amp; bulan</h3><div class="dtl"><b class="big" id="dd"></b><div id="mn"></div></div><span id="dw"></span><span class="sub" id="dh"></span><span class="sub" id="mnt"></span></div>
+  <div class="glass card w w2"><h3>Matahari hari ini</h3><svg viewBox="0 0 300 116" class="sa"><path d="M20 100A130 130 0 0 1 280 100" class="ar0"/><line x1="8" y1="100" x2="292" y2="100" class="hz"/><circle id="sun" r="9" cx="20" cy="100"/></svg><div class="sunrow"><span>Terbit <b id="st1">--:--</b></span><span id="sst" class="sub"></span><span>Maghrib <b id="st2">--:--</b></span></div></div>
+  <div class="glass card w"><h3>Menuju Ramadhan</h3><div id="rm"></div></div>
+  <div class="glass card w"><h3>Arah kiblat</h3><svg viewBox="0 0 100 100" class="clk"><circle cx="50" cy="50" r="46" class="fc"/><text x="50" y="15" class="cl">U</text><text x="87" y="54" class="cl">T</text><text x="50" y="92" class="cl">S</text><text x="13" y="54" class="cl">B</text><g transform="rotate(295 50 50)"><path d="M50 20l7 30H43z" class="nd"/><path d="M50 80l-7-30h14z" class="nd2"/></g><circle cx="50" cy="50" r="3" class="cc"/></svg><span class="sub">±295° dari utara (perkiraan, Indonesia)</span></div>
+ </div>
+ <div class="glass card"><h3>Sholat hari ini</h3><div class="ckr" id="ck"></div><div class="ckf"><span id="cs"></span><span id="sk"></span></div><div class="dpt" style="margin:12px 0 0"><div class="dpf" id="cp"></div></div></div>
+ <div class="glass card"><h3>Tasbih digital</h3><div class="tsb"><button class="tbtn" id="tb" aria-label="Tambah hitungan"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="tp" id="tp" cx="60" cy="60" r="54"/></svg><b id="tc">0</b></button><div class="tsi"><div class="ar" id="ta" style="font-size:28px;line-height:1.8"></div><select id="tsel"></select><div class="sub" id="tr"></div><button class="btn" id="trs">Ulangi dari 0</button></div></div></div>
+ <div class="cr" id="qk"></div>
+ <div class="glass card"><h3>Ayat hari ini</h3><div id="ay"><div class="ld">Memuat ayat…</div></div></div>
+ <div class="glass card"><h3>Hadits hari ini</h3><div id="hd"></div></div>
+ <div class="glass card"><h3>Doa hari ini</h3><div id="dy"><div class="ld">Memuat doa…</div></div></div>
+ <div class="glass card"><h3>Asmaul Husna hari ini</h3><div class="ah"><div class="ar" id="ahA"></div><div><b id="ahN"></b><div class="sub" id="ahM"></div></div></div></div>
+ <div class="glass card"><h3>Motivasi hari ini</h3><div class="mot" id="mo"></div></div>
+ <div class="glass card"><h3>Slogan (berganti tiap 5 menit)</h3><div class="slg" id="sl"></div></div>
+ <div class="glass card"><h3>Niat &amp; target hari ini</h3><textarea id="nt" rows="3" placeholder="Tulis niat atau target ibadahmu hari ini…"></textarea></div>
+</section>
+
+<section id="s-jad">
+ <div class="loc"><select id="bl"></select></div>
+ <div class="glass card tw" id="mt"><div class="ld">Memuat…</div></div>
+</section>
+
+<section id="s-qur">
+ <div class="loc"><input type="search" id="qs" placeholder="Cari surah (nama atau nomor)…"></div>
+ <div class="sw"><div class="sg" id="sg"></div></div><div class="pb" id="pb"></div>
+</section>
+
+<section id="s-doa">
+ <div class="loc"><input type="search" id="ds" placeholder="Cari doa…"></div>
+ <div id="dl"><div class="ld">Memuat doa…</div></div>
+</section>
+</div>
+
+<div id="rd"><div class="wrap">
+ <div class="glass bk"><button class="btn" id="bc"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Kembali</button><select id="qr"></select></div>
+ <div class="glass bk" style="top:70px"><audio id="au" controls preload="none"></audio></div>
+ <div class="glass banner" id="rh"></div>
+ <div id="ra"></div>
+ <div class="pb" id="rn" style="margin-top:14px"></div>
+</div></div>
+
+<nav class="glass" id="nv"><div class="ind"></div>
+ <button data-s="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Beranda</button>
+ <button data-s="jad"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Jadwal</button>
+ <button data-s="qur"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Qur'an</button>
+ <button data-s="doa"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9.5C1.5 7 5 4 8 5.5c1.8.9 3 2.5 4 4 1-1.5 2.2-3.1 4-4 3-1.5 6.5 1.5 5 6C19 16.5 12 21 12 21z"/></svg>Doa</button>
+</nav>
+
+<script>
+const J='https://api.nexadev.my.id/jadwalsholat',A='https://api.nexadev.my.id/api';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const jget=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const P5=[['subuh','Subuh'],['dzuhur','Dzuhur'],['ashar','Ashar'],['maghrib','Maghrib'],['isya','Isya']];
+const PA=[['imsak','Imsak'],['subuh','Subuh'],['terbit','Terbit'],['dhuha','Dhuha'],['dzuhur','Dzuhur'],['ashar','Ashar'],['maghrib','Maghrib'],['isya','Isya']];
+const MOT=[
+'Sesungguhnya bersama kesulitan ada kemudahan (QS. Al-Insyirah: 6). Teruslah melangkah, pertolongan Allah dekat.',
+'Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lain. Hari ini, bantu satu orang.',
+'Sholat adalah tiang agama. Jaga ia tepat waktu, maka Allah menjaga urusanmu.',
+'Ingatlah Allah, niscaya Allah mengingatmu (QS. Al-Baqarah: 152). Basahi lisanmu dengan dzikir.',
+'Amalan yang paling dicintai Allah ialah yang rutin walau sedikit. Mulailah dari yang kecil.',
+'Senyummu kepada saudaramu adalah sedekah. Murah, mudah, dan berpahala.',
+'Allah tidak membebani seseorang melainkan sesuai kesanggupannya (QS. Al-Baqarah: 286).',
+'Bersyukurlah, karena syukur menambah nikmat (QS. Ibrahim: 7). Hitung nikmat, bukan keluhan.',
+'Jangan putus asa dari rahmat Allah. Pintu taubat selalu terbuka bagi yang kembali.',
+'Ilmu yang bermanfaat adalah bekal yang tidak terputus pahalanya. Belajarlah hari ini.',
+'Orang kuat bukan yang menang berkelahi, tetapi yang mampu menahan amarahnya.',
+'Berbaktilah kepada orang tua; ridha Allah ada pada ridha mereka.',
+'Bertawakallah setelah berusaha. Allah mencukupi orang yang bersandar kepada-Nya (QS. At-Talaq: 3).',
+'Perbanyak istighfar; ia pembuka jalan keluar dan rezeki dari arah yang tak disangka.'];
+const SLG=['Tenangkan hati dengan dzikir','Sholat tepat waktu, hidup berkah','Satu ayat sehari, jiwa kian damai','Bersyukur membuat cukup','Sabar itu indah, ikhlas itu tenang','Jadilah cahaya bagi sekitarmu','Hari baru, niat baru, taubat baru','Sedekah tak pernah mengurangi harta','Allah bersama orang-orang yang sabar','Pelan tapi istiqamah, itu kemenangan'];
+const SN='Al-Fatihah,Al-Baqarah,Ali Imran,An-Nisa,Al-Ma\'idah,Al-An\'am,Al-A\'raf,Al-Anfal,At-Taubah,Yunus,Hud,Yusuf,Ar-Ra\'d,Ibrahim,Al-Hijr,An-Nahl,Al-Isra,Al-Kahf,Maryam,Taha,Al-Anbiya,Al-Hajj,Al-Mu\'minun,An-Nur,Al-Furqan,Asy-Syu\'ara,An-Naml,Al-Qasas,Al-\'Ankabut,Ar-Rum,Luqman,As-Sajdah,Al-Ahzab,Saba,Fatir,Yasin,As-Saffat,Sad,Az-Zumar,Gafir,Fussilat,Asy-Syura,Az-Zukhruf,Ad-Dukhan,Al-Jasiyah,Al-Ahqaf,Muhammad,Al-Fath,Al-Hujurat,Qaf,Az-Zariyat,At-Tur,An-Najm,Al-Qamar,Ar-Rahman,Al-Waqi\'ah,Al-Hadid,Al-Mujadalah,Al-Hasyr,Al-Mumtahanah,As-Saff,Al-Jumu\'ah,Al-Munafiqun,At-Tagabun,At-Talaq,At-Tahrim,Al-Mulk,Al-Qalam,Al-Haqqah,Al-Ma\'arij,Nuh,Al-Jinn,Al-Muzzammil,Al-Muddassir,Al-Qiyamah,Al-Insan,Al-Mursalat,An-Naba,An-Nazi\'at,\'Abasa,At-Takwir,Al-Infitar,Al-Mutaffifin,Al-Insyiqaq,Al-Buruj,At-Tariq,Al-A\'la,Al-Gasyiyah,Al-Fajr,Al-Balad,Asy-Syams,Al-Lail,Ad-Duha,Al-Insyirah,At-Tin,Al-\'Alaq,Al-Qadr,Al-Bayyinah,Az-Zalzalah,Al-\'Adiyat,Al-Qari\'ah,At-Takasur,Al-\'Asr,Al-Humazah,Al-Fil,Quraisy,Al-Ma\'un,Al-Kausar,Al-Kafirun,An-Nasr,Al-Masad,Al-Ikhlas,Al-Falaq,An-Nas'.split(',');
+
+/* tema */
+const IC=d=>'<svg viewBox="0 0 24 24">'+d+'</svg>';
+const SUN=IC('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),MOON=IC('<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/>');
+const ARL=IC('<path d="M15 5l-7 7 7 7"/>'),ARR=IC('<path d="M9 5l7 7-7 7"/>');
+const BP='<svg class="f" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Putar',BA='<svg class="f" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Memutar';
+const root=document.documentElement;
+function tema(t){root.dataset.t=t;$('#th').innerHTML=t=='light'?SUN:MOON;$('meta[name=theme-color]').content=t=='light'?'#f3fbf6':'#04110b';st('t',t)}
+tema(st('t')||'dark');$('#th').onclick=()=>tema(root.dataset.t=='light'?'dark':'light');
+
+/* nav */
+$('#nv').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('nav button').forEach(x=>x.classList.toggle('on',x==b));$$('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+b.dataset.s));moveInd();scrollTo({top:0,behavior:'smooth'});if(b.dataset.s=='jad')loadMonth();if(b.dataset.s=='doa')loadDoa()};
+
+function moveInd(){const b=$('nav button.on'),i=$('nav .ind');i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
+addEventListener('resize',moveInd);addEventListener('load',moveInd);moveInd();
+/* tanggal hijriah */
+const now0=new Date();
+/* hijriah diisi di bawah */
+
+/* motivasi & slogan */
+const doy=Math.floor((now0-new Date(now0.getFullYear(),0,0))/864e5);
+$('#mo').textContent=MOT[doy%MOT.length];
+let sidx=-1;
+function slogan(){const i=Math.floor(Date.now()/3e5)%SLG.length;if(i==sidx)return;const el=$('#sl');el.classList.add('out');setTimeout(()=>{el.textContent=SLG[i];el.classList.remove('out')},sidx<0?0:600);sidx=i}
+slogan();setInterval(slogan,15000);
+
+/* jadwal */
+let loc={p:st('p')||'Jawa Barat',k:st('k')||'Kab. Kuningan'},cache={},today=null,tmr=null;
+async function month(y,m){
+ const key=[loc.p,loc.k,y,m].join('|');if(cache[key])return cache[key];
+ const q=`provinsi=${encodeURIComponent(loc.p)}&kabkota=${encodeURIComponent(loc.k)}&bulan=${m}&tahun=${y}`;
+ let d;try{d=await jget(`${J}/jadwal?${q}`)}catch(e){d=await jget(`${J}/meta?${q}&bulan_nama=${MN[m-1]}`)}
+ const r=(d.data&&d.data.jadwal)||[];cache[key]=r;return r}
+const t2d=(s,b)=>{const[h,m]=s.split(':').map(Number);const d=new Date(b);d.setHours(h,m,0,0);return d};
+const pad=n=>String(n).padStart(2,'0');
+async function loadHome(){
+ $('#pt').innerHTML='<div class="ld">Memuat jadwal…</div>';
+ try{
+  const n=new Date(),rows=await month(n.getFullYear(),n.getMonth()+1);
+  today=rows.find(r=>r.tanggal==n.getDate());if(!today)throw 0;
+  const next=new Date(n);next.setDate(next.getDate()+1);
+  let tm=rows.find(r=>r.tanggal==next.getDate());
+  if(!tm&&next.getMonth()!=n.getMonth()){try{tm=(await month(next.getFullYear(),next.getMonth()+1))[0]}catch(e){}}
+  today._tm=tm||today;
+  $('#dt').innerHTML=`${today.hari}, ${n.getDate()} ${MN[n.getMonth()]} ${n.getFullYear()}<br>${loc.k}, ${loc.p}<br>Imsak ${today.imsak} · Terbit ${today.terbit} · Dhuha ${today.dhuha}`;
+  clearInterval(tmr);tick();tmr=setInterval(tick,1000);
+ }catch(e){$('#pt').innerHTML='<div class="err glass" style="grid-column:1/-1">Jadwal gagal dimuat. Periksa koneksi lalu pilih wilayah lagi.<br><small>'+(e&&e.message||'')+'</small></div>'}}
+function tick(){
+ if(!today)return;const n=new Date();let nx=null,pv=null;
+ for(const[k,l]of P5){const d=t2d(today[k],n);if(d>n){nx={k,l,d};break}pv={k,d}}
+ if(!nx){const t=today._tm;nx={k:'subuh',l:'Subuh',d:t2d(t.subuh,new Date(n.getTime()+864e5))}}
+ if(!pv)pv={d:t2d(today.isya,new Date(n.getTime()-864e5))};
+ const df=Math.max(0,Math.floor((nx.d-n)/1e3));
+ $('#cd').textContent=`${pad(Math.floor(df/3600))}:${pad(Math.floor(df%3600/60))}:${pad(df%60)}`;
+ $('#nn').textContent=nx.l;
+ const span=(nx.d-pv.d)/1e3;$('#pg').style.strokeDashoffset=415*(df/span);
+ const g=$('#pt');if(g.dataset.k!=nx.k+today.tanggal){g.dataset.k=nx.k+today.tanggal;
+  g.innerHTML=PA.map(([k,l],i)=>`<div class="glass pr ${k==nx.k?'act':''}" style="animation-delay:${i*70}ms"><span>${l}</span><b>${today[k]}</b></div>`).join('')}}
+async function loadMonth(){
+ const m=+$('#bl').value,y=now0.getFullYear();$('#mt').innerHTML='<div class="ld">Memuat…</div>';
+ try{const r=await month(y,m);$('#mt').innerHTML=`<table class="tbl"><tr><th>Tgl</th>${PA.map(p=>`<th>${p[1]}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.tanggal==now0.getDate()&&m==now0.getMonth()+1?'td':''}"><td>${x.tanggal}</td>${PA.map(p=>`<td>${x[p[0]]}</td>`).join('')}</tr>`).join('')}</table>`}
+ catch(e){$('#mt').innerHTML='<div class="err">Gagal memuat jadwal bulan ini.</div>'}}
+$('#bl').innerHTML=MN.map((n,i)=>`<option value="${i+1}">${n} ${now0.getFullYear()}</option>`).join('');$('#bl').value=now0.getMonth()+1;$('#bl').onchange=loadMonth;
+const nm=x=>typeof x=='string'?x:(x.nama||x.name||x.kabkota||x.provinsi||'');
+async function loadKab(sel){
+ try{const d=await jget(`${J}/kabkota?provinsi=${encodeURIComponent(loc.p)}`);const l=(d.data||[]).map(nm);
+  $('#kb').innerHTML=l.map(x=>`<option>${x}</option>`).join('');
+  loc.k=l.includes(sel)?sel:l[0];$('#kb').value=loc.k;st('k',loc.k)}catch(e){}}
+async function init(){
+ try{const d=await jget(`${J}/provinsi`);$('#pv').innerHTML=(d.data||[]).map(x=>`<option>${nm(x)}</option>`).join('');$('#pv').value=loc.p}catch(e){$('#pv').innerHTML=`<option>${loc.p}</option>`}
+ await loadKab(loc.k);loadHome()}
+$('#pv').onchange=async e=>{loc.p=e.target.value;st('p',loc.p);await loadKab();loadHome()};
+$('#kb').onchange=e=>{loc.k=e.target.value;st('k',loc.k);loadHome()};
+init();
+
+/* ===== gambar surah ===== */
+const AY=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const SA='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+const PAL=[['#0b3d2e','#1fbf75'],['#064e3b','#34d399'],['#14532d','#4ade80'],['#0f3d3e','#2dd4bf'],['#12403a','#6ee7b7'],['#1b4332','#95d5b2']];
+const ray=(n,r1,r2)=>Array.from({length:n},(_,i)=>`<line x1="50" y1="${50-r1}" x2="50" y2="${50-r2}" transform="rotate(${i*360/n} 50 50)"/>`).join('');
+const stp=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return`${(cx+q*Math.cos(a)).toFixed(1)},${(cy+q*Math.sin(a)).toFixed(1)}`}).join(' ');
+const hx=(x,y)=>`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/6;return`${(x+10*Math.cos(a)).toFixed(1)},${(y+10*Math.sin(a)).toFixed(1)}`}).join(' ')}"/>`;
+const crs=(id,cx,cy,r,dx)=>`<mask id="${id}"><rect width="100" height="100" fill="#fff"/><circle cx="${cx+dx}" cy="${cy-5}" r="${r*.85}" fill="#000"/></mask><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" mask="url(#${id})"/>`;
+const W='fill="#fff"',Y='#ffd166';
+const M={
+1:c=>`<path d="M50 38c-7-5-15-6-24-4v30c9-2 17-1 24 4 7-5 15-6 24-4V34c-9-2-17-1-24 4z" ${W}/><path d="M50 38v30" stroke="${c}" stroke-width="1.8"/>`,
+13:()=>`<path d="M30 58a9 9 0 013-17 12 12 0 0122-3 10 10 0 015 20z" ${W}/><path d="M53 54l-7 12h6l-3 10 11-15h-6l4-7z" fill="${Y}"/>`,
+16:c=>`<g fill="#fff" fill-opacity=".94" stroke="${c}" stroke-width="1.8" stroke-linejoin="round">${hx(41,40)}${hx(58.5,40)}${hx(49.8,55.2)}</g>`,
+18:c=>`<path d="M24 74V52a26 26 0 0152 0v22z" ${W}/><path d="M38 74V58a12 12 0 0124 0v16z" fill="${c}"/><circle cx="34" cy="30" r="1.8" ${W}/><circle cx="66" cy="26" r="1.4" ${W}/><circle cx="50" cy="22" r="1.8" ${W}/>`,
+24:()=>`<circle cx="50" cy="50" r="11" fill="${Y}"/><g stroke="${Y}" stroke-width="2.6" stroke-linecap="round">${ray(12,18,27)}</g>`,
+48:()=>`<path d="M28 74V46a22 22 0 0144 0v28z" fill="none" stroke="#fff" stroke-width="4"/><path d="M42 74V56l8-7 8 7v18z" ${W} fill-opacity=".92"/>`,
+52:()=>`<path d="M18 74l24-38 13 20 9-11 18 29z" ${W} fill-opacity=".92"/>`,
+53:()=>`<polygon points="${stp(50,50,24,10)}" fill="${Y}"/>`,
+54:(c,id)=>crs(id,50,50,22,9),
+55:()=>`<path d="M50 72S26 57 26 41a12 12 0 0124-5 12 12 0 0124 5c0 16-24 31-24 31z" ${W}/>`,
+57:()=>`<circle cx="50" cy="50" r="19" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="7.45 7.45"/><circle cx="50" cy="50" r="15" fill="none" stroke="#fff" stroke-width="4"/>`,
+67:()=>`<path d="M28 66l-4-26 14 12 12-18 12 18 14-12-4 26z" fill="${Y}"/><rect x="28" y="69" width="44" height="5" rx="1" ${W}/>`,
+71:()=>`<path d="M24 58h52l-8 14H32z" ${W}/><path d="M50 24v34" stroke="#fff" stroke-width="2.5"/><path d="M53 27l17 27H53z" ${W} fill-opacity=".9"/><path d="M47 33l-14 21h14z" ${W} fill-opacity=".65"/><path d="M14 80q9-6 18 0t18 0 18 0 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-opacity=".7" stroke-linecap="round"/>`,
+91:()=>`<circle cx="50" cy="50" r="13" fill="${Y}"/><g stroke="${Y}" stroke-width="3" stroke-linecap="round">${ray(16,20,30)}</g>`,
+92:(c,id)=>crs(id,46,50,20,9)+`<polygon points="${stp(70,32,6,2.6)}" fill="${Y}"/><polygon points="${stp(72,60,4,1.8)}" fill="${Y}"/><polygon points="${stp(30,28,4,1.8)}" fill="${Y}"/>`,
+93:()=>`<path d="M30 62a20 20 0 0140 0z" fill="${Y}"/><line x1="16" y1="62" x2="84" y2="62" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g stroke="${Y}" stroke-width="3" stroke-linecap="round">${[-60,-30,0,30,60].map(a=>`<line x1="50" y1="34" x2="50" y2="24" transform="rotate(${a} 50 62)"/>`).join('')}</g>`,
+94:()=>`<g stroke="#fff" stroke-width="3" stroke-linecap="round">${[-70,-45,-22,0,22,45,70].map(a=>`<line x1="50" y1="58" x2="50" y2="${a?30:24}" transform="rotate(${a} 50 70)"/>`).join('')}</g><circle cx="50" cy="70" r="6" fill="${Y}"/>`,
+108:()=>`<g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M20 42q7.5-8 15 0t15 0 15 0 15 0"/><path d="M20 54q7.5-8 15 0t15 0 15 0 15 0" stroke-opacity=".8"/><path d="M20 66q7.5-8 15 0t15 0 15 0 15 0" stroke-opacity=".6"/></g>`,
+112:()=>`<circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="50" cy="50" r="7" fill="${Y}"/>`,
+113:()=>`<path d="M26 64a24 24 0 0148 0z" fill="#ffb4a2"/><line x1="14" y1="64" x2="86" y2="64" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g stroke="#ffd6c9" stroke-width="2.6" stroke-linecap="round">${[-70,-45,-20,20,45,70].map(a=>`<line x1="50" y1="30" x2="50" y2="20" transform="rotate(${a} 50 64)"/>`).join('')}</g>`,
+114:()=>`<g ${W}><circle cx="34" cy="42" r="6"/><circle cx="50" cy="36" r="7"/><circle cx="66" cy="42" r="6"/><path d="M24 70a10 12 0 0120 0z"/><path d="M38 72a12 14 0 0124 0z"/><path d="M56 70a10 12 0 0120 0z"/></g>`};
+M[17]=M[54];M[97]=M[92];
+function art(n,t){const P=PAL[n%PAL.length],id=`g${n}${t}`,k=6+n%5,rot=(n*13)%45;
+ const m=M[n]?M[n](P[0],`mk${n}${t}`):`<rect x="38" y="38" width="24" height="24" ${W} fill-opacity=".92"/><rect x="38" y="38" width="24" height="24" transform="rotate(45 50 50)" ${W} fill-opacity=".92"/><circle cx="50" cy="50" r="5" fill="${P[0]}"/>`;
+ return`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id})"/><g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width=".8" transform="rotate(${rot} 50 50)"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/>${Array.from({length:k},(_,i)=>`<circle cx="50" cy="12" r="7" transform="rotate(${i*360/k} 50 50)"/>`).join('')}</g>${m}</svg>`}
+
+/* daftar surah */
+let sf='',spg=0,dir=1;const PER=10;
+function sgl(go){
+ const l=SN.map((n,i)=>[n,i+1]).filter(([n,i])=>!sf||n.toLowerCase().includes(sf)||String(i)==sf);
+ const tp=Math.max(1,Math.ceil(l.length/PER));spg=Math.min(Math.max(go==null?spg:go,0),tp-1);
+ const g=$('#sg');g.className='sg';void g.offsetWidth;g.className='sg '+(dir>0?'fr':'fl2');
+ g.innerHTML=l.slice(spg*PER,spg*PER+PER).map(([n,i],j)=>`<div class="glass sr" data-n="${i}" style="animation:in .5s ${j*40}ms both"><div class="th">${art(i,'t')}<span class="nb">${i}</span></div><div class="sm"><b>${n}</b><small>${AY[i-1]} ayat · Surah ke-${i}</small></div><div class="ar sa2">${SA[i-1]}</div></div>`).join('')||'<div class="err">Surah tidak ditemukan.</div>';
+ $('#pb').innerHTML=`<button class="ib" data-g="${spg-1}" ${spg?'':'disabled'}>${ARL}</button><div class="dots">${Array.from({length:tp},(_,k)=>`<i data-g="${k}" class="${k==spg?'on':''}"></i>`).join('')}</div><span class="sub">${spg+1}/${tp}</span><button class="ib" data-g="${spg+1}" ${spg<tp-1?'':'disabled'}>${ARR}</button>`}
+sgl();$('#qs').oninput=e=>{sf=e.target.value.trim().toLowerCase();spg=0;dir=1;sgl()};
+$('#pb').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const g=+b.dataset.g;dir=g>spg?1:-1;sgl(g)};
+let tx=0;const sw=$('.sw');sw.ontouchstart=e=>tx=e.touches[0].clientX;
+sw.ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){dir=d<0?1:-1;sgl(spg+dir)}};
+$('#sg').onclick=e=>{const c=e.target.closest('.sr');if(c)bukaSurah(+c.dataset.n)};
+
+/* pembaca */
+const au=$('#au');let cur=null,sc={};
+$('#bc').onclick=()=>{au.pause();$('#rd').classList.remove('on');document.body.style.overflow=''};
+async function bukaSurah(n){
+ $('#rd').classList.add('on');document.body.style.overflow='hidden';$('#rd').scrollTop=0;
+ $('#rh').innerHTML='<div class="ld">Memuat surah…</div>';$('#ra').innerHTML='';au.pause();au.removeAttribute('src');
+ try{
+  const d=sc[n]||(sc[n]=(await jget(`${A}/quranaudio/?surah=${n}&surat=${n}&mode=full`)).data);cur=d;st('last',n);
+  $('#qr').innerHTML=d.audioFull.map(q=>`<option value="${q.qari_id}">${q.qari}</option>`).join('');
+  $('#qr').value=st('qari')||d.audioFull[0].qari_id;setFull();
+  $('#rh').innerHTML=`<div class="bn-art">${art(n,'b')}</div><div class="stars">${Array.from({length:18},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*80}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;animation-delay:${Math.random()*4}s"></i>`).join('')}</div><div class="bn-fg"><div class="ar bn-ar">${d.nama}</div><h2>${d.namaLatin}</h2><div class="s2">${d.arti}</div><div class="bn-ch"><span class="chip">${d.jumlahAyat} ayat</span><span class="chip">${d.tempatTurun}</span><span class="chip">Surah ke-${n}</span></div></div><div class="bn-more">${n!=1&&n!=9?'<div class="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>':''}<details><summary>Tentang surah</summary><p>${d.deskripsi}</p></details></div>`;
+  $('#rn').innerHTML=(n>1?`<button class="btn" data-n="${n-1}">${ARL}${SN[n-2]}</button>`:'<i></i>')+`<span class="sub">${n}/114</span>`+(n<114?`<button class="btn" data-n="${n+1}">${SN[n]}${ARR}</button>`:'<i></i>');
+  $('#ra').innerHTML=d.ayat.map((a,i)=>`<div class="glass ay" style="animation-delay:${Math.min(i,12)*50}ms"><div class="row"><span class="no">${a.nomorAyat}</span><button class="btn" data-i="${i}">${BP}</button></div><div class="ar">${a.teksArab}</div><p class="lt">${a.teksLatin}</p><p>${a.teksIndonesia}</p><details><summary>Tafsir</summary><p>${(a.tafsir||'').replace(/\n+/g,'<br><br>')}</p></details></div>`).join('')
+ }catch(e){$('#rh').innerHTML='<div class="err">Surah gagal dimuat. Periksa koneksi internet.</div>'}}
+const setFull=()=>{if(!cur)return;const q=cur.audioFull.find(x=>x.qari_id==$('#qr').value);if(q)au.src=q.url};
+$('#qr').onchange=()=>{st('qari',$('#qr').value);setFull()};
+$('#rn').onclick=e=>{const b=e.target.closest('[data-n]');if(b){bukaSurah(+b.dataset.n);$('#rd').scrollTop=0}};
+$('#ra').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;const a=cur.ayat[+b.dataset.i];$$('.btn.pl').forEach(x=>{x.classList.remove('pl');x.innerHTML=BP});au.src=a.audio[$('#qr').value];au.play();b.classList.add('pl');b.innerHTML=BA};
+au.onended=()=>{const b=$('.btn.pl');if(!b)return;b.classList.remove('pl');b.innerHTML=BP;const nx=document.querySelector(`.btn[data-i="${+b.dataset.i+1}"]`);if(nx)nx.click()};
+
+/* doa */
+let doa=null;
+function drw(f=''){const l=doa.filter(d=>!f||(d.judul+d.terjemahan).toLowerCase().includes(f));$('#dl').innerHTML=l.map((d,i)=>`<div class="glass card" style="animation:in .5s ${Math.min(i,10)*40}ms both"><h3>${d.judul}</h3><div class="ar" style="font-size:25px">${d.arab}</div><p class="lt" style="font-size:13px;margin:8px 0">${d.latin}</p><p style="font-size:13.5px;line-height:1.7">${d.terjemahan}</p><details><summary>Faedah &amp; sumber</summary><p>${d.faedah}<br><em>${d.sumber}</em></p></details></div>`).join('')||'<div class="err">Doa tidak ditemukan.</div>'}
+async function loadDoa(){if(doa)return;try{doa=(await jget(`${A}/doa`)).data||[];drw()}catch(e){$('#dl').innerHTML='<div class="err glass">Doa gagal dimuat.<br><small>'+(e&&e.message||'')+'</small></div>'}}
+$('#ds').oninput=e=>doa&&drw(e.target.value.trim().toLowerCase());
+
+/* ===== beranda: tambahan ===== */
+const P2=n=>String(n).padStart(2,'0'),dk=d=>`${d.getFullYear()}-${P2(d.getMonth()+1)}-${P2(d.getDate())}`;
+const HM=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syakban','Ramadhan','Syawal','Dzulkaidah','Dzulhijjah'],HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const HF=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){return null}})();
+const hij=d=>{if(!HF)return null;try{const p=HF.formatToParts(d),g=t=>+p.find(x=>x.type==t).value;return{d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}};
+const HAD=[['Sesungguhnya setiap amalan tergantung pada niatnya.','HR. Bukhari & Muslim'],['Barang siapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam.','HR. Bukhari & Muslim'],['Tidak sempurna iman salah seorang dari kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya.','HR. Bukhari & Muslim'],['Permudahlah dan jangan mempersulit, berilah kabar gembira dan jangan membuat orang lari.','HR. Bukhari & Muslim'],['Senyummu di hadapan saudaramu adalah sedekah.','HR. At-Tirmidzi'],['Bacalah Al-Qur\'an, karena ia akan datang pada hari kiamat sebagai pemberi syafaat bagi pembacanya.','HR. Muslim'],['Orang kuat bukanlah yang pandai bergulat, tetapi yang mampu menahan dirinya ketika marah.','HR. Bukhari & Muslim']];
+const AH=[['الرَّحْمٰن','Ar-Rahman','Maha Pengasih'],['الرَّحِيم','Ar-Rahim','Maha Penyayang'],['الْمَلِك','Al-Malik','Maha Merajai'],['الْقُدُّوس','Al-Quddus','Maha Suci'],['السَّلَام','As-Salam','Maha Pemberi Keselamatan'],['الْغَفَّار','Al-Ghaffar','Maha Pengampun'],['الرَّزَّاق','Ar-Razzaq','Maha Pemberi Rezeki'],['الْفَتَّاح','Al-Fattah','Maha Pembuka'],['الْعَلِيم','Al-Alim','Maha Mengetahui'],['السَّمِيع','As-Sami','Maha Mendengar'],['الْبَصِير','Al-Basir','Maha Melihat'],['اللَّطِيف','Al-Latif','Maha Lembut'],['الْوَدُود','Al-Wadud','Maha Mencintai'],['الصَّبُور','As-Sabur','Maha Sabar']];
+const TS=[['Subhanallah','سُبْحَانَ اللّٰهِ'],['Alhamdulillah','الْحَمْدُ لِلّٰهِ'],['Allahu Akbar','اللّٰهُ أَكْبَرُ'],['Astaghfirullah','أَسْتَغْفِرُ اللّٰهَ'],['Laa ilaaha illallah','لَا إِلٰهَ إِلَّا اللّٰهُ'],['Shalawat Nabi','اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ']];
+const AYT=[[2,255],[94,5],[13,28],[65,3],[3,139],[39,53],[2,286],[29,69],[20,114],[2,152],[55,13],[93,5]];
+const CK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+
+/* hijriah di header */
+{const h=hij(now0);$('#hj').textContent=h?`${h.d} ${HM[h.m-1]} ${h.y} H`:''}
+
+/* bulan */
+function moon(){const L=29.530588853,age=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%L+L)%L,p=age/L,k=(1-Math.cos(2*Math.PI*p))/2,rx=Math.abs(18*(1-2*k)),wax=p<.5,sw=wax?(k<.5?0:1):(k<.5?1:0);
+ const nm=age<1.85?'Bulan baru':age<5.54?'Sabit awal':age<9.23?'Kuartal awal':age<12.92?'Cembung awal':age<16.61?'Purnama':age<20.3?'Cembung akhir':age<23.99?'Kuartal akhir':age<27.68?'Sabit akhir':'Bulan baru';
+ $('#mn').innerHTML=`<svg viewBox="0 0 40 40" width="48" height="48"><circle cx="20" cy="20" r="18" fill="rgba(127,127,127,.35)"/><path d="M20 2A18 18 0 0 ${wax?1:0} 20 38A${rx} 18 0 0 ${sw} 20 2Z" fill="#f6edc3"/></svg>`;$('#mnt').textContent=`Bulan ${nm.toLowerCase()} · ${Math.round(k*100)}%`}
+function ram(){const h=hij(now0);if(!h)return'<span>Data kalender tidak tersedia</span>';if(h.m==9)return`<b class="big">${h.d}</b><span>Ramadhan hari ke-${h.d}</span>`;for(let i=1;i<400;i++){const x=hij(new Date(now0.getTime()+i*864e5));if(x&&x.m==9&&x.d==1)return`<b class="big">${i}</b><span>hari lagi, Ramadhan ${x.y} H (perkiraan)</span>`}return'<span>—</span>'}
+
+/* sapaan, bintang, jam, tanggal */
+(function(){const hr=now0.getHours(),w=hr<11?'pagi':hr<15?'siang':hr<18?'sore':'malam';
+ $('#gr').innerHTML=`<b>Assalamu'alaikum</b><small>Selamat ${w}, semoga harimu penuh berkah</small>`;
+ $('#stars').innerHTML=Array.from({length:30},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*72}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s"></i>`).join('');
+ $('#tk').innerHTML=Array.from({length:12},(_,i)=>`<line x1="50" y1="10" x2="50" y2="${i%3?13:17}" transform="rotate(${i*30} 50 50)"/>`).join('');
+ const h=hij(now0);$('#dd').textContent=now0.getDate();$('#dw').textContent=`${HR[now0.getDay()]}, ${MN[now0.getMonth()]} ${now0.getFullYear()}`;$('#dh').textContent=h?`${h.d} ${HM[h.m-1]} ${h.y} H`:'';
+ moon();$('#rm').innerHTML=ram();
+ const H=HAD[doy%HAD.length];$('#hd').innerHTML=`<p>“${H[0]}”</p><div class="sub" style="margin-top:8px">${H[1]}</div>`;
+ const a=AH[doy%AH.length];$('#ahA').textContent=a[0];$('#ahN').textContent=a[1];$('#ahM').textContent=a[2];
+ $('#nt').value=st('nt-'+dk(now0))||'';$('#nt').oninput=e=>st('nt-'+dk(new Date()),e.target.value);
+})();
+
+/* chip info kontekstual */
+function chips(){
+ if(!today)return;const n=new Date(),at=k=>t2d(today[k],n),L=[];
+ if(n>=at('subuh')&&n<at('dhuha'))L.push('Waktunya dzikir pagi');
+ if(n>=at('ashar')&&n<at('maghrib'))L.push('Waktunya dzikir petang');
+ if(n>=at('dhuha')&&n<new Date(at('dzuhur').getTime()-36e5))L.push('Waktu sholat Dhuha');
+ const mg=at('maghrib'),sb=at('subuh');let s0,e0;
+ if(n<sb){s0=new Date(mg.getTime()-864e5);e0=sb}else if(n>=mg){s0=mg;e0=t2d(today._tm.subuh,new Date(n.getTime()+864e5))}
+ if(s0&&n>=new Date(s0.getTime()+(e0-s0)*2/3)&&n<e0)L.push('Sepertiga malam terakhir, waktu Tahajud');
+ if(n.getDay()==5)L.push('Jumat: perbanyak sholawat dan baca Al-Kahf');
+ const hj=hij(n),hn=hij(new Date(n.getTime()+864e5)),wd=n.getDay();let p='',f=false;
+ if(hj&&!((hj.m==10&&hj.d==1)||(hj.m==12&&hj.d>=10&&hj.d<=13))){
+  if(hj.m==12&&hj.d==9){p='Hari ini sunnah puasa Arafah';f=true}
+  else if(hj.m==1&&(hj.d==9||hj.d==10)){p=`Hari ini sunnah puasa ${hj.d==9?"Tasu'a":'Asyura'}`;f=true}
+  else if(hj.d>=13&&hj.d<=15){p='Hari ini puasa Ayyamul Bidh';f=true}
+  else if(hn&&hn.d>=13&&hn.d<=15)p='Besok puasa Ayyamul Bidh'}
+ if(!p){if(wd==1||wd==4){p='Hari ini sunnah puasa Senin/Kamis';f=true}else if(wd==0||wd==3)p='Besok sunnah puasa Senin/Kamis'}
+ if(p)L.push(p+(f?` · berbuka ${today.maghrib}`:''));
+ if(!L.length)L.push('Semoga hari ini penuh berkah');
+ $('#ch').innerHTML=L.map(t=>`<span class="chip"><i></i>${t}</span>`).join('')}
+
+/* widget yang bergerak */
+let wt=null,lm=-1;
+function widgets(){
+ const n=new Date(),h=n.getHours()%12,m=n.getMinutes(),s=n.getSeconds();
+ $('#hh').setAttribute('transform',`rotate(${h*30+m/2} 50 50)`);$('#mm').setAttribute('transform',`rotate(${m*6+s/10} 50 50)`);$('#ss').setAttribute('transform',`rotate(${s*6} 50 50)`);
+ $('#dg').textContent=`${P2(n.getHours())}:${P2(m)}:${P2(s)}`;$('#dpf').style.width=((n.getHours()*60+m)/14.4)+'%';
+ if(!today)return;
+ if(wt!==today){wt=today;lm=-1;
+  $('#dpm').innerHTML=P5.map(([k,l])=>{const[a,b]=today[k].split(':');return`<em data-k="${k}" title="${l} ${today[k]}" style="left:${(a*60+ +b)/14.4}%">${l[0]}</em>`}).join('');
+  $('#st1').textContent=today.terbit;$('#st2').textContent=today.maghrib}
+ if(lm!=m){lm=m;chips();$$('#dpm em').forEach(e=>e.classList.toggle('pass',n>=t2d(today[e.dataset.k],n)))}
+ const a=t2d(today.terbit,n),b=t2d(today.maghrib,n),f=(n-a)/(b-a),c=Math.min(1,Math.max(0,f)),sun=$('#sun');
+ sun.setAttribute('cx',150-130*Math.cos(Math.PI*c));sun.setAttribute('cy',100-130*Math.sin(Math.PI*c));sun.style.opacity=f>=0&&f<=1?1:.3;
+ $('#sst').textContent=f<0?'Menunggu matahari terbit':f>1?'Matahari sudah terbenam':'Matahari di langit'}
+setInterval(widgets,1000);widgets();
+
+/* checklist sholat */
+const dn=d=>{try{return JSON.parse(st('ck-'+dk(d)))||[]}catch(e){return[]}};
+function ckr(){const n=new Date(),dd=dn(n);
+ $('#ck').innerHTML=P5.map(([k,l])=>`<button class="ckb ${dd.includes(k)?'on':''}" data-k="${k}">${CK}${l}</button>`).join('');
+ $('#cs').textContent=`${dd.length}/5 sholat hari ini`;$('#cp').style.width=dd.length*20+'%';
+ let c=dd.length==5?1:0;for(let i=1;i<400;i++){const x=new Date(n);x.setDate(n.getDate()-i);if(dn(x).length==5)c++;else break}
+ $('#sk').textContent=c?`${c} hari beruntun`:'Mulai hari ini'}
+$('#ck').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const n=new Date(),dd=dn(n),i=dd.indexOf(b.dataset.k);i<0?dd.push(b.dataset.k):dd.splice(i,1);st('ck-'+dk(n),JSON.stringify(dd));ckr()};
+ckr();
+
+/* tasbih */
+let tbs={i:0,c:0};try{tbs=JSON.parse(st('tbs'))||tbs}catch(e){}
+$('#tsel').innerHTML=TS.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
+function tbr(){$('#tsel').value=tbs.i;$('#ta').textContent=TS[tbs.i][1];const r=tbs.c%33;$('#tc').textContent=tbs.c;$('#tp').style.strokeDashoffset=339.3*(1-r/33);$('#tr').textContent=`Putaran ${Math.floor(tbs.c/33)} · ${r}/33`;st('tbs',JSON.stringify(tbs))}
+$('#tb').onclick=()=>{tbs.c++;try{navigator.vibrate&&navigator.vibrate(tbs.c%33?10:[40,40,60])}catch(e){}tbr();const b=$('#tc');b.classList.remove('bp');void b.offsetWidth;b.classList.add('bp')};
+$('#tsel').onchange=e=>{tbs={i:+e.target.value,c:0};tbr()};$('#trs').onclick=()=>{tbs.c=0;tbr()};tbr();
+
+/* pintasan Qur'an */
+(function(){const l=+st('last'),q=[];if(l)q.push([l,`Lanjutkan · ${SN[l-1]}`]);q.push([18,'Al-Kahf'],[36,'Yasin'],[55,'Ar-Rahman'],[67,'Al-Mulk'],[0,'Surah acak']);
+ $('#qk').innerHTML=q.map(([n,t])=>`<button class="chip" data-n="${n}">${t}</button>`).join('');
+ $('#qk').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;bukaSurah(n||1+Math.floor(Math.random()*114))}})();
+
+/* ayat & doa hari ini (dari API) */
+(async()=>{const[a,b]=AYT[doy%AYT.length];try{const d=await jget(`${A}/quran/?surah=${a}&ayat=${b}`),x=d.data[0];$('#ay').innerHTML=`<div class="ar">${x.arab}</div><p class="lt">${x.latin}</p><p>${x.indonesia}</p><div class="sub" style="margin-top:8px">QS. ${d.surah.nama}: ${x.ayat}</div>`}catch(e){$('#ay').innerHTML='<div class="err" style="padding:0">Ayat gagal dimuat.</div>'}})();
+(async()=>{try{if(!doa)doa=(await jget(`${A}/doa`)).data||[];const d=doa[doy%doa.length];$('#dy').innerHTML=`<b style="font-size:14px">${d.judul}</b><div class="ar" style="font-size:25px;margin-top:8px">${d.arab}</div><p class="lt">${d.latin}</p><p>${d.terjemahan}</p>`}catch(e){$('#dy').innerHTML='<div class="err" style="padding:0">Doa gagal dimuat.</div>'}})();
+
+</script>
+</body>
+</html>
