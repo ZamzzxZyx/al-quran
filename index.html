@@ -285,6 +285,7 @@ mark{background:rgba(246,211,101,.5);color:inherit;border-radius:4px;padding:0 2
 .ah-item .nm .mn{font-size:11.5px;color:var(--mut);margin-top:2px}
 .ah-item .ar{font-size:24px;color:var(--g2);white-space:nowrap;flex:none}
 </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -799,7 +800,7 @@ setInterval(()=>{
   const msg=rem.off?`${rem.off} menit lagi masuk waktu ${l} (${today[k]})`:`Waktu ${l} telah tiba (${today[k]})`;
   toast(msg);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
   playAdzan(l);
-  try{if('Notification' in window&&Notification.permission=='granted')new Notification("Al-Qur'an",{body:msg+' · '+loc.k})}catch(e){}})},15000);
+  try{if(!window.PUSH_ON&&'Notification' in window&&Notification.permission=='granted')new Notification("Al-Qur'an",{body:msg+' · '+loc.k})}catch(e){}})},15000);
 const nm=x=>typeof x=='string'?x:(x.nama||x.name||x.kabkota||x.provinsi||'');
 async function loadKab(sel){
  try{const d=await jget(`${J}/kabkota?provinsi=${encodeURIComponent(loc.p)}`);const l=(d.data||[]).map(nm);
@@ -1102,5 +1103,6 @@ $('#tsel').onchange=e=>{tbs={i:+e.target.value,c:0};tbr()};$('#trs').onclick=()=
 (async()=>{const[a,b]=AYT[doy%AYT.length];try{const d=await jget(`${A}/quran/?surah=${a}&ayat=${b}`),x=d.data[0];$('#ay').innerHTML=`<div class="ar">${x.arab}</div><p class="lt">${x.latin}</p><p>${x.indonesia}</p><div class="sub" style="margin-top:8px">QS. ${d.surah.nama}: ${x.ayat}</div>`}catch(e){$('#ay').innerHTML='<div class="err" style="padding:0">Ayat gagal dimuat.</div>'}})();
 (async()=>{try{if(!doa)doa=(await jget(`${A}/doa`)).data||[];const d=doa[doy%doa.length];$('#dy').innerHTML=`<b style="font-size:14px">${d.judul}</b><div class="ar" style="font-size:25px;margin-top:8px">${d.arab}</div><p class="lt">${d.latin}</p><p>${d.terjemahan}</p>`}catch(e){$('#dy').innerHTML='<div class="err" style="padding:0">Doa gagal dimuat.</div>'}})();
 </script>
+<script src="push-client.js"></script>
 </body>
 </html>

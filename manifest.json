@@ -1,0 +1,9 @@
+{
+  "name": "Al-Qur'an",
+  "short_name": "Al-Qur'an",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#04110b",
+  "theme_color": "#04110b",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
